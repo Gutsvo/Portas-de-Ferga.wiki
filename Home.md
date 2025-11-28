@@ -153,3 +153,30 @@ Na parte de <b>Dano</b>, a variável <i>damage</i> representa quanto de vida o p
 
 Quando ocorre uma colisão, o método <b>OnCollisionEnter</b> é chamado. Ele verifica se o objeto atingido possui a tag "Player" e, se isso for verdade, acessa o componente <b>Vidas</b> do jogador para aplicar o dano usando <b>TakeDamage(damage)</b>. Independentemente do tipo de objeto atingido, o projétil é destruído logo após o impacto usando <b>Destroy(gameObject)</b>, garantindo que ele não permaneça no cenário após a colisão.</div>
 
+  <h2>PlataformaMovel</h2>
+
+  <img width="780" height="654" alt="image" src="https://github.com/user-attachments/assets/d78e825b-4643-4d82-a0d2-06eff6eedcbc" />
+    <div align="justify">Esse trecho controla o movimento básico de uma plataforma móvel que se desloca entre dois pontos definidos no cenário.
+
+Na seção <b>Pontos de Movimento</b>, o script recebe dois Transform — pontoA e pontoB — que representam as posições entre as quais a plataforma vai oscilar.
+
+Em <b>Configurações</b>, a variável velocidade determina o quão rápido a plataforma se move.
+
+No <b>Start()</b>, o script guarda a posição inicial da plataforma (posInicial) e define o primeiro destino como sendo pontoA, iniciando o movimento em direção a ele.
+
+No <b>Update()</b>, a plataforma se movimenta continuamente em direção ao destino atual usando <b>Vector3.MoveTowards()</b>, que desloca o objeto da posição atual até a posição do destino em uma velocidade constante multiplicada pelo tempo real (Time.deltaTime). Isso garante um movimento suave e independente da taxa de quadros.</div>
+
+  <img width="800" height="502" alt="image" src="https://github.com/user-attachments/assets/38bcd0f2-ade4-4d2e-b63c-a312d9945fa2" />
+     <div align="justify">Esse trecho completa a lógica da plataforma móvel, controlando a troca de destinos e exibindo indicadores visuais no editor.
+
+Dentro do <b>Update()</b>, após mover a plataforma, o script verifica se ela chegou ao destino usando <i>Vector3.Distance()</i>. Quando a distância é menor que um pequeno valor limiar (0.05f), considera-se que a plataforma alcançou o ponto desejado.
+
+A partir daí, o script alterna para o próximo destino seguindo uma lógica em três etapas:
+
+* Se o destino atual é <b>pontoA</b>, o próximo destino passa a ser a posição inicial, fazendo a plataforma voltar para onde começou;
+* Se o destino atual é a posição inicial, o próximo destino passa a ser <b>pontoB</b>, continuando o ciclo;
+* Caso contrário, o destino volta a ser <b>pontoA</b>, fechando o circuito entre <b>origem</b>, <b>pontoA</b> e <b>pontoB</b>.
+
+Isso cria um movimento cíclico entre três posições diferentes.
+
+Por fim, o método <b>OnDrawGizmos()</b> serve apenas para visualização no editor do Unity, desenhando esferas verdes nos pontos A e B para facilitar o alinhamento e configuração da plataforma durante o desenvolvimento.</div>
