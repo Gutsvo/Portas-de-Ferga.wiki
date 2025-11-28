@@ -1,5 +1,6 @@
 <h1 align="center"><b>Portas de Ferga</b></h1>
-    <h3><i>Gustavo da Silva Rezende, João Paulo Barbosa Pereira de Carvalho Filho, Lucas Soares de Araujo, Matheus Henrique Galindo Campos e Murilo Rangel de França</i></h3>
+    <h2>Membros</h2>
+      <div align="justify"><i>Gustavo da Silva Rezende, João Paulo Barbosa Pereira de Carvalho Filho, Lucas Soares de Araujo, Matheus Henrique Galindo Campos e Murilo Rangel de França</i></div>
     <h3><i>Link para o Drive da cena: </i></h3> COLOCAR AQUI
 <br>
 
@@ -76,64 +77,64 @@ Esse cálculo cria uma curva parabólica realista baseada na física. Cada ponto
   <h2><b>Derrubaveis</b></h2>
 
   <img width="649" height="649" alt="image" src="https://github.com/user-attachments/assets/aff1411f-4b72-4633-a823-663dd7d005fc" />
-    <div align="justify">Nesse código, é selecionado 2 gameObjects que terão seus estados de ativação alternados. Após o gameObject "objectToDeactivate" ser acertado um número alterável de vezes (com 3 sendo o número base) por um gameObject com a tag "Bala", seu estado será setado como "false" e o gameObject "objectToActivate" terá seu estado setado para "true", criando um efeito de ação e efeito usado no jogo para criar a ilusão de que algo foi derrubado ao ser acertado por balas.</div>
+    <div align="justify">Nesse código, é selecionado 2 gameObjects que terão seus estados de ativação alternados. Após o gameObject <b>objectToDeactivate</b> ser acertado um número alterável de vezes (com 3 sendo o número base) por um gameObject com a tag <b>Bala</b>, seu estado será setado como "false" e o gameObject <b>objectToActivate</b> terá seu estado setado para "true", criando um efeito de ação e efeito usado no jogo para criar a ilusão de que algo foi derrubado ao ser acertado por balas.</div>
 
   <h2><b>Vidas</b></h2>
 
   <img width="524" height="774" alt="image" src="https://github.com/user-attachments/assets/673f64f2-356a-493c-91e7-59617f0a8c39" />
       <div align="justify">Esse trecho controla todo o sistema de vida da jogadora, incluindo o dano recebido e o que acontece quando a vida chega a zero.
 
-A variável maxHealth define a quantidade máxima de vida, enquanto currentHealth armazena a vida atual. No Awake(), o script inicializa a vida atual com o valor máximo e garante que o menu de morte esteja desativado no início do jogo.
+A variável <b>maxHealth</b> define a quantidade máxima de vida, enquanto <b>currentHealth</b> armazena a vida atual. No <b>Awake()</b>, o script inicializa a vida atual com o valor máximo e garante que o menu de morte esteja desativado no início do jogo.
 
-O método TakeDamage(int damage) é chamado sempre que a jogadora sofre dano. Ele reduz a vida atual pelo valor recebido e verifica se a vida chegou a zero ou menos. Se isso acontecer, chama o método Die().
+O método <b>TakeDamage(int damage)</b> é chamado sempre que a jogadora sofre dano. Ele reduz a vida atual pelo valor recebido e verifica se a vida chegou a zero ou menos. Se isso acontecer, chama o método <b>Die()</b>.
 
-No método Die(), o jogo é congelado definindo Time.timeScale = 0f, e o menu de morte é ativado se ele tiver sido atribuído. Por fim, um texto é exibido no console informando que a protagonista morreu. Esse método lida com toda a lógica de fim de jogo ao perder toda a vida.</div>
+No método <b>Die()</b>, o jogo é congelado definindo <i>Time.timeScale = 0f</i>, e o menu de morte é ativado se ele tiver sido atribuído. Por fim, um texto é exibido no console informando que a protagonista morreu. Esse método lida com toda a lógica de fim de jogo ao perder toda a vida.</div>
 
   <h2><b>Coelho</b></h2>
 
   <img width="957" height="802" alt="image" src="https://github.com/user-attachments/assets/dab5969e-1a19-4623-b774-6c456384b895" />
-      <div align="justify">Esse trecho inicial organiza todas as variáveis e referências essenciais para o funcionamento da IA do inimigo. Na seção References, o script guarda o NavMeshAgent, usado para movimentação via navegação, e a referência ao jogador, que é o alvo que o inimigo deve perseguir ou atacar.
+      <div align="justify">Esse trecho inicial organiza todas as variáveis e referências essenciais para o funcionamento da IA do inimigo. Na seção <b>References</bb>, o script guarda o <b>NavMeshAgent</b>, usado para movimentação via navegação, e a referência ao jogador, que é o alvo que o inimigo deve perseguir ou atacar.
 
-Na parte de Vida do inimigo, o script define a vida máxima (maxHealth) e a vida atual (currentHealth), que será usada para controlar quando o inimigo deve morrer.
+Na parte de <b>Vida do inimigo</b>, o script define a vida máxima (maxHealth) e a vida atual (currentHealth), que será usada para controlar quando o inimigo deve morrer.
 
-A seção Pontos fracos (Triggers de Dano) armazena um array de objetos que representam partes vulneráveis do inimigo. Esses objetos são usados para detectar acertos e causar dano.
+A seção <b>Pontos fracos (Triggers de Dano)</b> armazena um array de objetos que representam partes vulneráveis do inimigo. Esses objetos são usados para detectar acertos e causar dano.
 
-Em Ataque Corpo-a-Corpo, o script define o alcance do ataque melee, o dano causado, o tempo de recarga entre ataques e uma flag (canMelee) para controlar se o inimigo pode atacar novamente.
+Em <b>Ataque Corpo-a-Corpo</b>, o script define o alcance do ataque melee, o dano causado, o tempo de recarga entre ataques e uma flag (canMelee) para controlar se o inimigo pode atacar novamente.
 
-Em Ataque à Distância, são declarados o tempo entre ataques, a flag que detecta se o inimigo já realizou um ataque e o prefab do projétil que ele pode disparar.
+Em <b>Ataque à Distância</b>, são declarados o tempo entre ataques, a flag que detecta se o inimigo já realizou um ataque e o prefab do projétil que ele pode disparar.
 
-No Awake(), o script verifica se o jogador foi atribuído no Inspector; se não, mostra um aviso e tenta encontrá-lo automaticamente com GameObject.Find("Amelie"). Em seguida, obtém o NavMeshAgent do próprio objeto e inicializa a vida atual com o valor máximo. Essa etapa garante que todas as referências essenciais estejam prontas antes da lógica de IA começar a rodar.</div>
+No <b>Awake()</b>, o script verifica se o jogador foi atribuído no Inspector; se não, mostra um aviso e tenta encontrá-lo automaticamente com <b>GameObject.Find("Amelie")</b>. Em seguida, obtém o <b>NavMeshAgent</b> do próprio objeto e inicializa a vida atual com o valor máximo. Essa etapa garante que todas as referências essenciais estejam prontas antes da lógica de IA começar a rodar.</div>
 
  <img width="859" height="668" alt="image" src="https://github.com/user-attachments/assets/0605de85-4077-488b-a9fb-3ad47a3fa923" />
      <div align="justify">Esse trecho controla o comportamento básico do inimigo durante o jogo, especificamente seguir o jogador e realizar ataques corpo-a-corpo quando estiver perto o suficiente.
 
-No Update(), duas ações principais acontecem continuamente: o inimigo segue o jogador e verifica se pode realizar um ataque melee.
+No <b>Update()</b>, duas ações principais acontecem continuamente: o inimigo segue o jogador e verifica se pode realizar um ataque melee.
 
-O método FollowPlayer() ordena ao NavMeshAgent que se mova em direção à posição atual do jogador usando SetDestination(), garantindo que o inimigo esteja sempre tentando se aproximar.
+O método <b>FollowPlayer()</b> ordena ao <b>NavMeshAgent</b> que se mova em direção à posição atual do jogador usando <b>SetDestination()</b>, garantindo que o inimigo esteja sempre tentando se aproximar.
 
-Já o método CheckMeleeAttack() calcula a distância entre o inimigo e o jogador. Se essa distância for menor ou igual ao alcance definido (meleeRange) e o inimigo estiver apto para atacar (canMelee), o jogador recebe dano chamando TakeDamage(meleeDamage). Após atacar, o inimigo fica impossibilitado de atacar novamente, definindo canMelee = false, e um Invoke() agenda a chamada de ResetMelee(), que reativa o ataque após o tempo de recarga (meleeCooldown).
+Já o método <b>CheckMeleeAttack()</b> calcula a distância entre o inimigo e o jogador. Se essa distância for menor ou igual ao alcance definido (meleeRange) e o inimigo estiver apto para atacar (canMelee), o jogador recebe dano chamando <b>TakeDamage(meleeDamage)</b>. Após atacar, o inimigo fica impossibilitado de atacar novamente, definindo <i>canMelee = false</i>, e um <b>Invoke()</b> agenda a chamada de <b>ResetMelee()</b>, que reativa o ataque após o tempo de recarga (meleeCooldown).
 
-Por fim, ResetMelee() simplesmente redefine a flag canMelee para true, permitindo que o inimigo volte a atacar corpo-a-corpo após o intervalo necessário.</div>
+Por fim, <b>ResetMelee()</b> simplesmente redefine a flag <i>canMelee</i> para true, permitindo que o inimigo volte a atacar corpo-a-corpo após o intervalo necessário.</div>
 
  <img width="1228" height="697" alt="image" src="https://github.com/user-attachments/assets/dd6ab1cd-fa14-4563-a3fd-0994878c5692" />
      <div align="justify">Esse trecho controla o ataque à distância do inimigo e também o sistema de dano que ele recebe.
 
-O método AttackPlayer() interrompe a movimentação do inimigo usando agent.SetDestination(transform.position) e garante que ele fique virado para o jogador com transform.LookAt(player). Assim, o inimigo para no lugar e mira corretamente antes de disparar.
+O método <b>AttackPlayer()</b> interrompe a movimentação do inimigo usando <b>agent.SetDestination(transform.position)</b> e garante que ele fique virado para o jogador com <b>transform.LookAt(player)</b>. Assim, o inimigo para no lugar e mira corretamente antes de disparar.
 
-Se o inimigo ainda não atacou recentemente (!alreadyAttacked), ele instancia um projétil no ponto onde está e obtém seu Rigidbody. Em seguida, aplica duas forças: uma para frente, para impulsionar o projétil na direção do jogador, e outra para cima, criando uma leve curvatura no lançamento. Depois do disparo, marca que o ataque já foi realizado (alreadyAttacked = true) e usa Invoke() para chamar ResetAttack() após o tempo de recarga definido, liberando o inimigo para atacar novamente.
+Se o inimigo ainda não atacou recentemente (!alreadyAttacked), ele instancia um projétil no ponto onde está e obtém seu <b>Rigidbody</b>. Em seguida, aplica duas forças: uma para frente, para impulsionar o projétil na direção do jogador, e outra para cima, criando uma leve curvatura no lançamento. Depois do disparo, marca que o ataque já foi realizado (alreadyAttacked = true) e usa <b>Invoke()</b> para chamar <b>ResetAttack()</b> após o tempo de recarga definido, liberando o inimigo para atacar novamente.
 
-ResetAttack() simplesmente redefine a flag alreadyAttacked para false, permitindo outro ataque à distância depois do intervalo configurado.
+<b>ResetAttack()</b> simplesmente redefine a flag <i>alreadyAttacked</i> para false, permitindo outro ataque à distância depois do intervalo configurado.
 
-Por último, TakeDamage(int amount) controla a vida do inimigo. O método reduz a vida atual pelo valor recebido e, se ela chegar a zero ou menos, agenda a destruição do inimigo com um pequeno atraso chamando DestroyEnemy() após 0,5 segundos. Esse atraso costuma ser usado para animações ou efeitos de morte antes da remoção completa do obj</div>
+Por último, <b>TakeDamage(int amount)</b> controla a vida do inimigo. O método reduz a vida atual pelo valor recebido e, se ela chegar a zero ou menos, agenda a destruição do inimigo com um pequeno atraso chamando <b>DestroyEnemy()</b> após 0,5 segundos. Esse atraso costuma ser usado para animações ou efeitos de morte antes da remoção completa do obj.</div>
 
  <img width="763" height="603" alt="image" src="https://github.com/user-attachments/assets/5bde7b9d-5102-41ea-af37-9ce5e7af44fd" />
      <div align="justify">Esse trecho final lida com a destruição do inimigo, a detecção de dano causado por projéteis do jogador e a consulta à vida atual.
 
-O método DestroyEnemy() é simples: ele apenas remove o inimigo da cena usando Destroy(gameObject), sendo chamado após o inimigo perder toda a vida.
+O método <b>DestroyEnemy()</b> é simples: ele apenas remove o inimigo da cena usando <b>Destroy(gameObject)</b>, sendo chamado após o inimigo perder toda a vida.
 
-No OnCollisionEnter(), o script verifica se o objeto que colidiu possui a tag "Bala". Se não tiver, o método termina imediatamente, ignorando colisões irrelevantes. Caso seja uma bala, o código percorre todos os objetos definidos como pontos fracos (damageTriggers). Se o objeto que colidiu for exatamente um desses triggers, o inimigo recebe 1 ponto de dano chamando TakeDamage(1), e o loop é interrompido para evitar múltiplos danos na mesma colisão.
+No <b>OnCollisionEnter()</b>, o script verifica se o objeto que colidiu possui a tag "Bala". Se não tiver, o método termina imediatamente, ignorando colisões irrelevantes. Caso seja uma bala, o código percorre todos os objetos definidos como pontos fracos (damageTriggers). Se o objeto que colidiu for exatamente um desses triggers, o inimigo recebe 1 ponto de dano chamando <b>TakeDamage(1)</b>, e o loop é interrompido para evitar múltiplos danos na mesma colisão.
 
-Por fim, GetCurrentHealth() simplesmente retorna o valor de currentHealth, fornecendo uma forma segura de acessar a vida atual do inimigo a partir de outros scripts.</div>
+Por fim, <b>GetCurrentHealth()</b> simplesmente retorna o valor de <i>currentHealth</i>, fornecendo uma forma segura de acessar a vida atual do inimigo a partir de outros scripts.</div>
 
 
   <h2><b>TriggerDano</b></h2>
@@ -146,9 +147,9 @@ Por fim, GetCurrentHealth() simplesmente retorna o valor de currentHealth, forne
   <img width="785" height="643" alt="image" src="https://github.com/user-attachments/assets/9c0dbc26-fe76-4c17-81ea-451f80c9aa8f" />
     <div align="justify">Esse trecho define o comportamento de um projétil disparado por um inimigo, controlando sua movimentação inicial e o efeito ao colidir com o jogador.
 
-Na parte de Movimentação, a variável speed determina a velocidade com que o projétil será lançado. No método Start(), o script obtém o componente Rigidbody do próprio objeto e define sua velocidade inicial usando a direção do projétil (transform.forward * speed), fazendo com que ele comece a se mover imediatamente após ser criado.
+Na parte de <b>Movimentação</b>, a variável <i>speed</i> determina a velocidade com que o projétil será lançado. No método <b>Start()</b>, o script obtém o componente <b>Rigidbody</b> do próprio objeto e define sua velocidade inicial usando a direção do projétil (transform.forward * speed), fazendo com que ele comece a se mover imediatamente após ser criado.
 
-Na parte de Dano, a variável damage representa quanto de vida o projétil deve retirar do jogador caso o atinja.
+Na parte de <b>Dano</b>, a variável <i>damage</i> representa quanto de vida o projétil deve retirar do jogador caso o atinja.
 
-Quando ocorre uma colisão, o método OnCollisionEnter é chamado. Ele verifica se o objeto atingido possui a tag "Player" e, se isso for verdade, acessa o componente Vidas do jogador para aplicar o dano usando TakeDamage(damage). Independentemente do tipo de objeto atingido, o projétil é destruído logo após o impacto usando Destroy(gameObject), garantindo que ele não permaneça no cenário após a colisão.</div>
+Quando ocorre uma colisão, o método <b>OnCollisionEnter</b> é chamado. Ele verifica se o objeto atingido possui a tag "Player" e, se isso for verdade, acessa o componente <b>Vidas</b> do jogador para aplicar o dano usando <b>TakeDamage(damage)</b>. Independentemente do tipo de objeto atingido, o projétil é destruído logo após o impacto usando <b>Destroy(gameObject)</b>, garantindo que ele não permaneça no cenário após a colisão.</div>
 
